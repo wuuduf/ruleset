@@ -1,6 +1,6 @@
 # Loon 原生模板（基于 Sub-Store Mihomo URLTest 版）
 # 导入前替换 remote.invalid 占位；详见 sub-store-loon-surge.md。
-# 不含节点凭据或私有 URL。请用不含自建、未应用 Mihomo 前置脚本的 Loon 节点订阅。
+# 公共节点使用保留自建原名的 Loon 订阅。需要前置的节点须先配置 Loon 原生代理链。
 
 [General]
 # 不开放局域网代理共享；由系统选择网络接口。
@@ -38,12 +38,10 @@ udp-fallback-mode = REJECT
 
 [Remote Proxy]
 公共节点 = https://remote.invalid/replace-loon-node-subscription
-# 可选：替换为自建节点专用的 Loon 订阅链接，再改成 enabled=true。
-自建节点订阅 = https://remote.invalid/replace-loon-self-hosted-subscription,enabled=false
 
 [Remote Filter]
-# 自建节点只进手动组，保留节点原名；需要前置的节点另配 Loon 原生代理链。
-筛选 · 自建节点 = NameRegex,自建节点订阅,FilterKey = .*自建.*
+# 与其他组共用公共节点，按原名筛出自建节点供手动选择。
+筛选 · 自建节点 = NameRegex,公共节点,FilterKey = .*自建.*
 # 只按原名筛选；与 Mihomo 一样，自动组排除自建。
 筛选 · 香港 · 公司购买 = NameRegex,公共节点,FilterKey = (?i)^(?!.*自建)(?=.*(?:香港|Hong[ _-]*Kong|🇭🇰|\b(?:HK|HKG)\b))公司购买.*$
 筛选 · 香港 · ikuuu = NameRegex,公共节点,FilterKey = (?i)^(?!.*自建)(?=.*(?:香港|Hong[ _-]*Kong|🇭🇰|\b(?:HK|HKG)\b))ikuuu机场.*$
